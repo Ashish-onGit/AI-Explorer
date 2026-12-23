@@ -1,0 +1,20 @@
+{
+  "name": "AI Explorer — Interactive AI/ML Learning",
+  "short_name": "AI Explorer",
+  "description": "Interactive visual learning platform to understand how AI, Machine Learning, Deep Learning, and LLMs work internally.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "categories": ["education", "developer", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
