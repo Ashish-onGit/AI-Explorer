@@ -208,46 +208,106 @@ export default function Dashboard() {
       </section>
 
       {/* Learning Roadmap */}
-      <section>
-        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <section className="space-y-6">
+        <div className="flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-[#151720] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <div>
-            <h2 className="text-lg font-semibold text-[#F4F4F5]">Learning Roadmap</h2>
-            <p className="mt-1 text-sm text-[#A1A1AA]">
+            <div className="mb-1 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#A78BFA]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#A78BFA]" />
+              Guided Curriculum
+            </div>
+            <h2 className="text-xl font-semibold tracking-tight text-[#F4F4F5]">
+              Learning Roadmap
+            </h2>
+            <p className="mt-1 text-xs text-[#A1A1AA] sm:text-sm">
               Eight connected modules taking you from AI basics to full-stack streaming applications.
             </p>
           </div>
-          <div className="flex items-center gap-3">
-            <div className="w-40">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="rounded-xl border border-white/[0.08] bg-[#101116] px-3.5 py-2 text-center">
+              <div className="font-mono text-xs font-semibold text-[#F4F4F5]">
+                ~{Math.round(MODULES.reduce((s, m) => s + m.estimatedMinutes, 0) / 60 * 10) / 10} hrs
+              </div>
+              <div className="text-[10px] text-[#71717A]">Total est.</div>
+            </div>
+            <div className="w-40 rounded-xl border border-white/[0.08] bg-[#101116] px-3.5 py-2">
               <ProgressBar value={overall.topicPercentage} color="green" showLabel label="Path" />
             </div>
             {(overall.completedTopics > 0 || lastVisitedTopicId) && (
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.08] bg-white/[0.03] px-2.5 py-1.5 text-[11px] text-[#A1A1AA] transition hover:border-[#F9A8D4]/40 hover:text-[#F9A8D4]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2 text-xs text-[#A1A1AA] transition hover:border-[#F9A8D4]/40 hover:text-[#F9A8D4]"
               >
-                <RotateCcw className="h-3 w-3" />
+                <RotateCcw className="h-3.5 w-3.5" />
                 Reset
               </button>
             )}
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {MODULES.map((mod) => {
-            const stats = getModuleStats(mod.id);
-            return (
-              <ModuleCard
-                key={mod.id}
-                module={mod}
-                completedTopics={stats.completedTopics}
-                totalTopics={stats.totalTopics}
-                percentage={stats.percentage}
-                isCompleted={stats.isCompleted}
+        {/* Track 1: Core Foundations & Model Internals */}
+        {[
+          {
+            label: 'Track 01',
+            title: 'Foundations & Model Internals',
+            subtitle: 'Understand how prompts turn into vectors and flow through Transformer attention.',
+            accent: '#A78BFA',
+            gradient: 'linear-gradient(90deg, #A78BFA, #67E8F9, #FDBA74, #F9A8D4)',
+            slice: MODULES.slice(0, 4),
+          },
+          {
+            label: 'Track 02',
+            title: 'Training, Systems & Production AI',
+            subtitle: 'Learn how models decode, scale with KV cache, retrieve facts, and stream to React.',
+            accent: '#86EFAC',
+            gradient: 'linear-gradient(90deg, #86EFAC, #93C5FD, #FDE68A, #67E8F9)',
+            slice: MODULES.slice(4, 8),
+          },
+        ].map((track) => (
+          <div key={track.label} className="space-y-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider"
+                  style={{
+                    borderColor: `${track.accent}40`,
+                    backgroundColor: `${track.accent}14`,
+                    color: track.accent,
+                  }}
+                >
+                  {track.label}
+                </span>
+                <h3 className="text-sm font-semibold text-[#F4F4F5]">{track.title}</h3>
+              </div>
+              <span className="text-xs text-[#71717A]">{track.subtitle}</span>
+            </div>
+
+            <div className="relative">
+              {/* Subtle connecting spine line behind cards on desktop */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-10 top-10 hidden h-[2px] rounded-full opacity-25 xl:block"
+                style={{ backgroundImage: track.gradient }}
               />
-            );
-          })}
-        </div>
+
+              <div className="relative z-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                {track.slice.map((mod) => {
+                  const stats = getModuleStats(mod.id);
+                  return (
+                    <ModuleCard
+                      key={mod.id}
+                      module={mod}
+                      completedTopics={stats.completedTopics}
+                      totalTopics={stats.totalTopics}
+                      percentage={stats.percentage}
+                      isCompleted={stats.isCompleted}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        ))}
       </section>
 
       {/* Reset Progress Confirmation Modal */}
