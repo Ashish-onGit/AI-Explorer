@@ -25,7 +25,7 @@ export const GROQ_MODELS = [
 const KEY_STORAGE = 'ai-explorer-groq-key';
 
 export function getSavedGroqKey(): string {
-  const envKey = import.meta.env.VITE_GROQ_API_KEY as string | undefined;
+  const envKey = import.meta.env.VITE_GROQ_API_KEY;
   if (envKey && envKey.trim()) return envKey.trim();
   try {
     return window.localStorage.getItem(KEY_STORAGE) ?? '';
